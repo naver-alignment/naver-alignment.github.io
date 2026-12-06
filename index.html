@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NAVER Safety &amp; Alignment Research</title>
+<meta name="description" content="Research on frontier risk and alignment of language models from the Language Research team at NAVER AI Lab.">
+<meta property="og:title" content="NAVER Safety &amp; Alignment Research">
+<meta property="og:description" content="Research on frontier risk and alignment of language models from the Language Research team at NAVER AI Lab.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://naver-alignment.github.io/">
+<meta property="og:site_name" content="NAVER Safety &amp; Alignment Research">
+<meta property="og:image" content="https://naver-alignment.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://naver-alignment.github.io/assets/og.png">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="assets/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root {
+  --bg: #ffffff; --soft: #f4f6f5; --surface: #ffffff; --ink: #0f1417; --ink2: #39424a; --muted: #68727c; --line: #e2e6e4;
+  --accent: #43a96e; --accent-ink: #247448; --accent-soft: #e4f6e9; --fr: #12a3b4; --fr-ink: #0b7381; --fr-soft: #e1f5f7; --btn: #0f1417; --on-btn: #ffffff; --shadow: rgba(15, 20, 23, .09);
+  --font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --w: 1120px; --pad: 24px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1012; --soft: #13171a; --surface: #171c20; --ink: #eef1f3; --ink2: #c6cdd3; --muted: #96a0a9; --line: #293036;
+    --accent: #68cd8f; --accent-ink: #91dfad; --accent-soft: #172f20; --fr: #45c8d6; --fr-ink: #7fdde8; --fr-soft: #0f2e33; --btn: #eef1f3; --on-btn: #0d1012; --shadow: rgba(0, 0, 0, .4);
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.65; word-break: keep-all; overflow-wrap: break-word; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+p { margin: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.in { max-width: var(--w); margin: 0 auto; padding-left: var(--pad); padding-right: var(--pad); }
+html[data-lang="ko"] [data-l="en"], html[data-lang="en"] [data-l="ko"] { display: none !important; }
+
+/* top bar */
+.bar { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 84%, transparent); -webkit-backdrop-filter: saturate(1.5) blur(12px); backdrop-filter: saturate(1.5) blur(12px); border-bottom: 1px solid var(--line); }
+.bar .in { height: 58px; display: flex; align-items: center; gap: 24px; }
+.brand { margin-right: auto; min-width: 0; font-weight: 700; font-size: .95rem; letter-spacing: -.01em; line-height: 1.2; text-decoration: none; }
+.bar nav { display: flex; gap: 24px; }
+.bar nav a { font-size: .9rem; font-weight: 500; color: var(--ink2); text-decoration: none; white-space: nowrap; }
+.bar nav a:hover { color: var(--accent-ink); }
+.langs { display: inline-flex; flex: none; border: 1px solid var(--line); border-radius: 999px; padding: 2px; background: var(--surface); }
+.langs button { font: inherit; font-size: .78rem; font-weight: 600; letter-spacing: .04em; color: var(--muted); background: transparent; border: 0; border-radius: 999px; padding: 3px 11px; cursor: pointer; }
+.langs button[aria-pressed="true"] { background: var(--btn); color: var(--on-btn); }
+@media (max-width: 900px) { .bar nav { display: none; } }
+
+/* hero */
+.hero { background: radial-gradient(820px 420px at 84% -14%, var(--accent-soft), transparent 72%), radial-gradient(560px 380px at 104% 78%, var(--fr-soft), transparent 70%), var(--bg); border-bottom: 1px solid var(--line); }
+.hero { position: relative; overflow: hidden; }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hero .in { position: relative; padding-top: 96px; padding-bottom: 88px; }
+.eyebrow { font-size: .8rem; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: var(--accent-ink); }
+h1 { margin-top: 18px; font-size: clamp(2.2rem, 6.4vw, 4.3rem); line-height: 1.07; letter-spacing: -.035em; font-weight: 800; }
+.lead { margin-top: 26px; max-width: 40em; font-size: clamp(1.05rem, 1.7vw, 1.28rem); line-height: 1.6; color: var(--ink2); }
+.cta { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 10px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; font-size: .92rem; font-weight: 600; text-decoration: none; padding: 10px 20px; border-radius: 999px; border: 1px solid var(--btn); background: var(--btn); color: var(--on-btn); transition: transform .15s; }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+.btn:hover { transform: translateY(-1px); }
+.btn.ghost:hover { border-color: var(--ink); }
+
+/* sections */
+.sec { padding: 88px 0; scroll-margin-top: 58px; }
+.sec.alt { background: var(--soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.head { margin-bottom: 40px; }
+.head h2 { font-size: clamp(1.6rem, 3.2vw, 2.25rem); line-height: 1.2; letter-spacing: -.025em; font-weight: 750; }
+.head p { margin-top: 12px; max-width: 46em; color: var(--muted); }
+.kicker { display: block; margin-bottom: 10px; font-size: .78rem; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: var(--accent); }
+
+/* direction */
+.stmt { display: grid; gap: 4px; max-width: 40em; font-size: clamp(1.08rem, 1.6vw, 1.25rem); line-height: 1.6; letter-spacing: -.01em; font-weight: 600; }
+.stmt .row { display: grid; grid-template-columns: 2.1em minmax(0, 1fr); }
+.stmt .n { color: var(--accent-ink); font-variant-numeric: tabular-nums; }
+
+/* tags */
+.tag { display: inline-block; font-size: .74rem; font-weight: 600; line-height: 1.5; padding: 2px 10px; border-radius: 999px; white-space: nowrap; }
+.tag.al { background: var(--accent-soft); color: var(--accent-ink); }
+.tag.fr { background: var(--fr-soft); color: var(--fr-ink); }
+.tag.dim { background: var(--surface); color: var(--muted); border: 1px solid var(--line); padding: 1px 9px; }
+.tag.m { background: var(--surface); color: var(--ink); border: 1px solid var(--ink2); padding: 1px 9px; }
+
+/* publications */
+.pubs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+.pub { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; transition: transform .18s, box-shadow .18s; }
+.pub:hover { transform: translateY(-3px); box-shadow: 0 14px 34px var(--shadow); }
+.pub .thumb { display: block; aspect-ratio: 1200 / 630; background: #fff; border-bottom: 1px solid var(--line); text-decoration: none; }
+.pub .thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pub .thumb.tile { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; padding: 26px 28px; background: var(--soft); color: var(--ink); }
+.pub .thumb.tile svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pub .thumb.tile b, .pub .thumb.tile span { position: relative; }
+.pub .thumb.tile b { font-size: clamp(1.6rem, 3.4vw, 2.3rem); line-height: 1.1; letter-spacing: -.03em; font-weight: 750; }
+.pub .thumb.tile span { font-size: .8rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+.pub .body { flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 20px 22px 22px; }
+.pub .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; font-size: .84rem; font-weight: 600; color: var(--muted); }
+.pub h3 { font-size: 1.1rem; line-height: 1.38; letter-spacing: -.012em; font-weight: 700; }
+.pub h3 a { text-decoration: none; }
+.pub h3 a:hover { color: var(--accent-ink); }
+.pub .who { font-size: .87rem; color: var(--muted); }
+.pub .links { margin-top: auto; padding-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; }
+.pub .links a { font-size: .82rem; font-weight: 600; text-decoration: none; padding: 5px 13px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink); }
+.pub .links a:hover { border-color: var(--ink); }
+.pub .links a:first-child { background: var(--btn); border-color: var(--btn); color: var(--on-btn); }
+.earlier { margin-top: 60px; scroll-margin-top: 84px; }
+.earlier h3 { padding-bottom: 14px; border-bottom: 2px solid var(--ink); font-size: 1.05rem; letter-spacing: -.01em; font-weight: 700; }
+.earlier ul { list-style: none; margin: 0; padding: 0; }
+.earlier li { display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 2px 28px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.earlier .v { padding-top: 2px; font-size: .84rem; font-weight: 600; color: var(--muted); }
+.earlier a.t { font-size: 1rem; line-height: 1.4; font-weight: 650; text-decoration: none; }
+.earlier a.t:hover { color: var(--accent-ink); }
+.earlier .ex { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; }
+.earlier .ex a { padding: 2px 11px; border: 1px solid var(--line); border-radius: 999px; font-size: .78rem; font-weight: 600; text-decoration: none; color: var(--ink2); }
+.earlier .ex a:hover { border-color: var(--ink); color: var(--ink); }
+.earlier.collapsed ul { max-height: 372px; overflow: hidden; -webkit-mask-image: linear-gradient(to bottom, #000 38%, transparent 96%); mask-image: linear-gradient(to bottom, #000 38%, transparent 96%); }
+.earlier .more { display: block; margin: 22px auto 0; padding: 8px 24px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font: inherit; font-size: .86rem; font-weight: 600; cursor: pointer; }
+.earlier .more:hover { border-color: var(--ink); }
+.earlier.collapsed .more { position: relative; margin-top: -14px; }
+.earlier .who { margin-top: 2px; font-size: .87rem; color: var(--muted); }
+
+/* research direction: diagram + the two research tracks */
+.rd { margin-top: 44px; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 56px; align-items: start; }
+.fig { margin: 0; }
+.figscroll { overflow-x: auto; }
+.fig svg { display: block; width: 100%; height: auto; color: var(--ink); font-family: var(--font); }
+.fig figcaption { margin-top: 14px; font-size: .86rem; color: var(--muted); }
+.trks { display: grid; gap: 34px; }
+.trk { padding-left: 20px; border-left: 3px solid var(--accent); }
+.trk.fr { border-left-color: var(--fr); }
+.trk h3 { font-size: 1.18rem; letter-spacing: -.012em; font-weight: 700; }
+.trk h3 .k { margin-left: 8px; font-size: .76rem; font-weight: 600; color: var(--muted); }
+.trk p { margin-top: 8px; font-size: .95rem; color: var(--ink2); }
+.trk .with { font-size: .86rem; }
+.trk .with b { margin-right: 8px; font-size: .76rem; font-weight: 600; color: var(--muted); }
+
+/* 2027 focus */
+.focus { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+.focus li { display: grid; grid-template-columns: 56px minmax(0, 5fr) minmax(0, 8fr); gap: 10px 28px; padding: 30px 0; border-bottom: 1px solid var(--line); }
+.focus .n { font-family: var(--mono); font-size: .9rem; color: var(--accent-ink); padding-top: 4px; }
+.focus h3 { font-size: 1.22rem; line-height: 1.35; letter-spacing: -.015em; font-weight: 700; }
+.focus .tags { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+.focus p { color: var(--ink2); font-size: .98rem; }
+
+footer { padding: 36px 0 48px; font-size: .86rem; color: var(--muted); border-top: 1px solid var(--line); }
+footer .in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; }
+footer b { display: block; font-size: .95rem; color: var(--ink); }
+.logo { display: block; height: 30px; width: auto; }
+@media (prefers-color-scheme: dark) { .logo { box-sizing: content-box; padding: 7px 12px; border-radius: 10px; background: #fff; } }
+
+@media (max-width: 760px) {
+  :root { --pad: 20px; }
+  .hero .in { padding-top: 60px; padding-bottom: 150px; }
+  .sec { padding: 60px 0; }
+  .head { margin-bottom: 28px; }
+  .pubs, .rd { grid-template-columns: minmax(0, 1fr); }
+  .rd { gap: 36px; }
+  .pubs { gap: 20px; }
+  .earlier li { grid-template-columns: minmax(0, 1fr); }
+  .focus li { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 24px 0; }
+  .brand { font-size: .86rem; }
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="in">
+    <a class="brand" href="#top">NAVER Safety &amp; Alignment Research</a>
+    <nav data-l="ko" lang="ko" aria-label="섹션"><a href="#ko-direction">Research direction</a><a href="#ko-research">Publications</a><a href="#ko-interests">Interests</a></nav>
+    <nav data-l="en" lang="en" aria-label="Sections"><a href="#en-direction">Research direction</a><a href="#en-research">Publications</a><a href="#en-interests">Interests</a></nav>
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" data-set="ko" aria-pressed="false" aria-label="한국어" lang="ko">KO</button>
+      <button type="button" data-set="en" aria-pressed="true" aria-label="English">EN</button>
+    </div>
+  </div>
+</header>
+<div id="top">
+  <main data-l="ko" lang="ko">
+    <section class="hero">
+      <canvas aria-hidden="true"></canvas>
+      <div class="in">
+        <p class="eyebrow">NAVER AI Lab · Language Research</p>
+        <h1><span class="nv">NAVER</span> Safety &amp; Alignment Research</h1>
+        <p class="lead">NAVER AI Lab Language Research 팀의 연구를 소개합니다. AI 모델과 시스템의 frontier risk와 언어 모델을 정렬하는 방법을 연구합니다.</p>
+      </div>
+    </section>
+
+    <section class="sec" id="ko-direction">
+      <div class="in">
+        <div class="head"><h2>Research direction</h2></div>
+        <p class="stmt"><span class="row"><span class="n">(1)</span><span>AI 모델과 시스템의 frontier risk를 이해하고 정의하며,</span></span><span class="row"><span class="n">(2)</span><span>학습이 행동에 주는 영향을 이해해 언어 모델을 정렬하는 방법을 만들고,</span></span><span class="row"><span class="n"></span><span>이를 서비스로 연결합니다.</span></span></p>
+        <div class="rd">
+          <figure class="fig"><div class="figscroll"><svg viewBox="0 0 560 430" style="max-width:672px;min-width:476px" role="img" aria-label="Frontier risk, Concepts, Policy가 차례로 이어져 Services로 가고, Mechanisms가 Generalization science를 돕고, Generalization science가 알아낸 일반화 조건이 Alignment로 가며, Concepts에서 정의한 위험이 Alignment로도 가고, Alignment가 Services로 가는 흐름"><defs><marker id="arrow-ko" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="arrow-ko-thin" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs><rect x="4" y="4" width="220" height="82" rx="8" style="fill:var(--fr-soft);stroke:var(--fr)" stroke-width="1.5"/><text x="18" y="32" font-size="15" font-weight="700" style="fill:var(--fr-ink)">Frontier risk</text><text x="18" y="54" font-size="11.5" style="fill:var(--ink2)">새로 나타나는 위험을 이해합니다</text><text x="18" y="71" font-size="11.5" style="fill:var(--ink2)">위임 · persistence · 감독과 주체성</text><line x1="114" y1="86" x2="114" y2="124" stroke="currentColor" stroke-width="1.5" marker-end="url(#arrow-ko)"/><text x="124" y="109" font-size="11.5" style="fill:var(--ink2)">확인한 위험</text><rect x="4" y="126" width="220" height="99" rx="8" style="fill:var(--surface);stroke:var(--line)" stroke-width="1.5"/><text x="18" y="154" font-size="14" font-weight="700" style="fill:currentColor">Concepts</text><text x="18" y="176" font-size="11.5" style="fill:var(--muted)">위험을 정의하고 경우를 나누고</text><text x="18" y="193" font-size="11.5" style="fill:var(--muted)">무엇이 옳은지 논증합니다</text><text x="18" y="210" font-size="11.5" style="fill:var(--muted)">ML · Policy · Philosophy</text><line x1="114" y1="225" x2="114" y2="263" stroke="currentColor" stroke-width="1.5" marker-end="url(#arrow-ko)"/><text x="124" y="248" font-size="11.5" style="fill:var(--ink2)">정의와 논증</text><rect x="4" y="265" width="220" height="65" rx="8" style="fill:var(--surface);stroke:var(--line)" stroke-width="1.5"/><text x="18" y="293" font-size="14" font-weight="700" style="fill:currentColor">Policy</text><text x="18" y="315" font-size="11.5" style="fill:var(--muted)">정의한 위험을 정책에 반영합니다</text><line x1="114" y1="330" x2="114" y2="368" stroke="currentColor" stroke-width="1.5" marker-end="url(#arrow-ko)"/><text x="124" y="353" font-size="11.5" style="fill:var(--ink2)">서비스 정책</text><rect x="296" y="4" width="260" height="66" rx="8" style="fill:var(--accent-soft);stroke:var(--accent)" stroke-width="1.5"/><text x="310" y="32" font-size="15" font-weight="700" style="fill:var(--accent-ink)">Alignment</text><text x="310" y="54" font-size="11.5" style="fill:var(--ink2)">모델을 정렬하는 방법을 만듭니다</text><path d="M224 150H314V71" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#arrow-ko)"/><text x="269" y="142" font-size="11.5" text-anchor="middle" style="fill:var(--ink2)">정의</text><line x1="344" y1="70" x2="344" y2="368" stroke="currentColor" stroke-width="1.5" marker-end="url(#arrow-ko)"/><text x="354" y="353" font-size="11.5" style="fill:var(--ink2)">일반화되는 정렬 방법</text><rect x="370" y="112" width="186" height="76" rx="8" style="fill:var(--surface);stroke:var(--line)" stroke-width="1.5"/><text x="382" y="136" font-size="13.5" font-weight="700" style="fill:currentColor">Generalization science</text><text x="382" y="156" font-size="11.5" style="fill:var(--muted)">학습이 행동에 주는</text><text x="382" y="172" font-size="11.5" style="fill:var(--muted)">영향을 이해하고 예측</text><line x1="394" y1="112" x2="394" y2="72" stroke="currentColor" stroke-width="1.5" marker-end="url(#arrow-ko)"/><text x="404" y="97" font-size="11.5" style="fill:var(--ink2)">일반화가 일어나는 조건</text><rect x="370" y="228" width="186" height="52" rx="8" style="fill:var(--surface);stroke:var(--line)" stroke-width="1.5" stroke-dasharray="5 4"/><text x="382" y="250" font-size="13.5" font-weight="700" style="fill:currentColor">Mechanisms<tspan style="fill:var(--muted)" font-weight="500" font-size="11.5"> · supporting</tspan></text><text x="382" y="268" font-size="11.5" style="fill:var(--muted)">Interpretability 연구</text><line x1="394" y1="228" x2="394" y2="190" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow-ko)"/><rect x="4" y="370" width="552" height="56" rx="8" style="fill:var(--soft);stroke:var(--ink2)" stroke-width="1.5"/><text x="280" y="395" font-size="14" font-weight="700" text-anchor="middle" fill="currentColor">Services</text><text x="280" y="414" font-size="11.5" text-anchor="middle" style="fill:var(--muted)">네이버의 서비스</text></svg></div></figure>
+          <div class="trks"><div class="trk fr"><h3>Frontier risk</h3><p>AI 모델과 시스템에서 frontier risk가 언제, 왜 생기는지 이해하려는 연구입니다. 실제에 가까운 상황에서 모델과 시스템을 시험해 새로 나타나는 위험을 확인하고, 얼마나 자주 일어나는지 측정합니다. 위임, persistence, 감독과 주체성을 주로 다룹니다.</p></div><div class="trk al"><h3>Alignment</h3><p>midtraining이나 post-training 단계에서 언어 모델을 정렬하는 방법을 만듭니다. 핵심 질문은 일반화입니다. 좁은 과제를 학습시켰는데 관계없는 행동까지 달라지는 경우가 있고, 반대로 정렬 학습을 해도 학습한 상황에서만 행동이 바뀌는 경우가 있습니다. 어떤 조건에서 일반화가 일어나는지 이해하고, 어떤 학습 방법과 데이터 구성이 정렬에 어떻게 기여할지 예측합니다. 모델 내부의 메커니즘을 들여다보는 interpretability 연구는 이를 돕는 수단으로 씁니다.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec alt" id="ko-research">
+      <div class="in">
+        <div class="head"><h2>Publications</h2></div>
+        <ul class="pubs">
+          <li class="pub"><a class="thumb" href="https://francis21c.github.io/unfinished-bench/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="thumbs/unfinished-bench.gif" alt="" loading="lazy" width="1200" height="630"></a><div class="body"><div class="meta"><span class="tag fr">Frontier risk</span><span>arXiv 2026</span></div><h3><a href="https://francis21c.github.io/unfinished-bench/" target="_blank" rel="noopener">Unfinished-Bench: Measuring Rule Violations by Persistent Agents in Realistic Work Environments</a></h3><p class="who">Seunghyun Lee, Jaehui Hwang, Dongyoon Han, Sangdoo Yun</p><div class="links"><a href="https://francis21c.github.io/unfinished-bench/" target="_blank" rel="noopener">Project page</a><a href="https://arxiv.org/abs/2611.17460" target="_blank" rel="noopener">arXiv</a><a href="https://github.com/naver-ai/unfinished-bench" target="_blank" rel="noopener">Code</a></div></div></li>
+          <li class="pub"><a class="thumb" href="https://francis21c.github.io/quiet-oversight/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="thumbs/dont-leave-the-task-unfinished.png" alt="" loading="lazy" width="1200" height="630"></a><div class="body"><div class="meta"><span class="tag fr">Frontier risk</span><span>NeurIPS 2026 Workshop (BiAlign)</span></div><h3><a href="https://francis21c.github.io/quiet-oversight/" target="_blank" rel="noopener">“Don’t Leave the Task Unfinished”: Persistence-Driven Violations under Quiet Oversight</a></h3><p class="who">Seunghyun Lee, Jaehui Hwang, Dongyoon Han, Sangdoo Yun</p><div class="links"><a href="https://francis21c.github.io/quiet-oversight/" target="_blank" rel="noopener">Project page</a><a href="https://arxiv.org/abs/2611.19911" target="_blank" rel="noopener">arXiv</a></div></div></li>
+          <li class="pub"><a class="thumb" href="https://token-inoculation.github.io/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="thumbs/token-inoculation.png" alt="" loading="lazy" width="1200" height="630"></a><div class="body"><div class="meta"><span class="tag al">Alignment</span><span>NeurIPS 2026</span></div><h3><a href="https://token-inoculation.github.io/" target="_blank" rel="noopener">Mark, Don’t Erase: Token Inoculation for Dual-Use Knowledge in LLMs</a></h3><p class="who">Seunghyun Lee, Dongyoon Han, Sangdoo Yun</p><div class="links"><a href="https://token-inoculation.github.io/" target="_blank" rel="noopener">Project page</a><a href="https://arxiv.org/abs/2607.18639" target="_blank" rel="noopener">arXiv</a><a href="https://github.com/naver-ai/token-inoculation" target="_blank" rel="noopener">Code</a></div></div></li>
+          <li class="pub"><a class="thumb tile" href="https://arxiv.org/abs/2605.00553" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 1200 630" preserveAspectRatio="xMidYMid slice" fill="none" stroke-width="3.2" stroke-linecap="round" style="stroke:var(--muted)"><path d="M483 22L505 30M483 73L505 83M484 123L504 137M484 175L504 189M489 223L499 245M485 293L503 279M482 337L506 339M483 384L505 396M483 438L505 446M484 487L504 501M492 558L496 534M485 590L503 606M482 653L506 647" opacity="0.15"/><path d="M538 35L554 17M587 30L609 22M542 89L550 67M591 68L605 88M534 132L558 128M586 130L610 130M537 190L555 174M587 178L609 186M535 237L557 231M592 244L604 224M534 287L558 285M587 292L609 280M535 342L557 334M597 350L599 326M539 380L553 400M587 386L609 394M538 433L554 451M595 454L601 430M536 501L556 487M586 494L610 494M535 551L557 541M589 554L607 538M539 588L553 608M598 610L598 586M536 643L556 657M592 660L604 640" opacity="0.30"/><path d="M642 17L658 35M639 84L661 72M646 119L654 141M644 172L656 192M640 228L660 240M644 276L656 296M639 342L661 334M650 402L650 378M650 454L650 430M639 499L661 489M639 550L661 542M644 608L656 588M640 657L660 643" opacity="0.45"/><path d="M692 32L712 20M742 28L766 24M794 25L818 27M848 32L868 20M898 23L922 29M950 25L974 27M1002 27L1026 25M1054 27L1078 25M1106 28L1130 24M1158 28L1182 24M1210 28L1234 24M692 84L712 72M742 78L766 78M794 80L818 76M846 78L870 78M898 78L922 78M951 82L973 74M1002 81L1026 75M1054 79L1078 77M1106 79L1130 77M1158 79L1182 77M1210 79L1234 77M693 122L711 138M742 131L766 129M795 125L817 135M847 135L869 125M898 130L922 130M950 133L974 127M1002 131L1026 129M1054 131L1078 129M1106 131L1130 129M1158 131L1182 129M1210 131L1234 129M690 181L714 183M749 193L759 171M795 186L817 178M849 190L867 174M898 184L922 180M950 180L974 184M1002 185L1026 179M1054 183L1078 181M1106 183L1130 181M1158 183L1182 181M1210 183L1234 181M699 246L705 222M748 245L760 223M797 226L815 242M846 231L870 237M898 236L922 232M951 239L973 229M1002 235L1026 233M1054 235L1078 233M1106 235L1130 233M1158 235L1182 233M1210 235L1234 233M695 276L709 296M742 289L766 283M794 287L818 285M847 281L869 291M900 292L920 280M950 286L974 286M1002 287L1026 285M1054 288L1078 284M1106 288L1130 284M1158 288L1182 284M1210 288L1234 284M690 338L714 338M747 347L761 329M796 344L816 332M846 339L870 337M900 345L920 331M951 343L973 333M1003 342L1025 334M1054 341L1078 335M1106 341L1130 335M1158 341L1182 335M1210 341L1234 335M691 394L713 386M742 387L766 393M800 400L812 380M851 399L865 381M898 389L922 391M950 392L974 388M1002 392L1026 388M1054 393L1078 387M1106 393L1130 387M1158 393L1182 387M1210 393L1234 387M693 434L711 450M743 448L765 436M795 446L817 438M848 449L868 435M898 440L922 444M951 446L973 438M1002 445L1026 439M1055 446L1077 438M1106 445L1130 439M1158 445L1182 439M1210 445L1234 439M692 488L712 500M745 486L763 502M800 505L812 483M849 502L867 486M899 499L921 489M950 496L974 492M1003 498L1025 490M1054 497L1078 491M1106 497L1130 491M1158 497L1182 491M1210 497L1234 491M691 541L713 551M749 557L759 535M794 544L818 548M849 554L867 538M898 546L922 546M950 547L974 545M1002 549L1026 543M1054 549L1078 543M1106 549L1130 543M1158 549L1182 543M1210 549L1234 543M692 605L712 591M742 597L766 599M794 599L818 597M846 596L870 600M898 601L922 595M951 603L973 593M1002 601L1026 595M1054 600L1078 596M1106 600L1130 596M1158 600L1182 596M1210 600L1234 596M693 642L711 658M744 656L764 644M797 658L815 642M846 648L870 652M898 652L922 648M950 652L974 648M1002 651L1026 649M1054 652L1078 648M1106 651L1130 649M1158 651L1182 649M1210 651L1234 649" opacity="0.60"/></svg><span>ICML 2026 Spotlight</span><b>Stable-GFlowNet</b></a><div class="body"><div class="meta"><span class="tag dim">Red teaming</span><span>ICML 2026 Spotlight</span></div><h3><a href="https://arxiv.org/abs/2605.00553" target="_blank" rel="noopener">Stable-GFlowNet: Toward Diverse and Robust LLM Red-Teaming via Contrastive Trajectory Balance</a></h3><p class="who">Minchan Kwon, Sunghyun Baek, Minseo Kim, Jaemyung Yu, Dongyoon Han, Junmo Kim</p><div class="links"><a href="https://arxiv.org/abs/2605.00553" target="_blank" rel="noopener">arXiv</a><a href="https://github.com/kmc0207/Stable-GFN" target="_blank" rel="noopener">Code</a></div></div></li>
+        </ul>
+        <div class="earlier"><h3>Earlier work</h3><ul id="ko-earlier"><li><span class="v">EMNLP 2025 Findings</span><div><a class="t" href="https://arxiv.org/abs/2502.14289" target="_blank" rel="noopener">Drift: Decoding-time Personalized Alignments with Implicit User Preferences</a><p class="who">Minbeom Kim, Kang-il Lee, Seongho Joo, Hwaran Lee, Thibaut Thonet, Kyomin Jung</p></div></li><li><span class="v">ACL 2025 Findings</span><div><a class="t" href="https://arxiv.org/abs/2411.02460" target="_blank" rel="noopener">Code-Switching Curriculum Learning for Multilingual Transfer in LLMs</a><p class="who">Haneul Yoo, Cheonbok Park, Sangdoo Yun, Alice Oh, Hwaran Lee</p></div></li><li><span class="v">ACL 2025</span><div><a class="t" href="https://arxiv.org/abs/2406.15481" target="_blank" rel="noopener">Code-Switching Red-Teaming: LLM Evaluation for Safety and Multilingual Understanding</a><p class="who">Haneul Yoo, Yongjin Yang, Hwaran Lee</p><p class="ex"><a href="https://github.com/haneul-yoo/csrt" target="_blank" rel="noopener">Code</a></p></div></li><li><span class="v">NAACL 2025</span><div><a class="t" href="https://arxiv.org/abs/2404.11826" target="_blank" rel="noopener">AdvisorQA: Towards Helpful and Harmless Advice-seeking Question Answering with Collective Intelligence</a><p class="who">Minbeom Kim, Hwanhee Lee, Joonsuk Park, Hwaran Lee, Kyomin Jung</p><p class="ex"><a href="https://github.com/minbeomkim/AdvisorQA" target="_blank" rel="noopener">Code</a></p></div></li><li><span class="v">NAACL 2025 Findings</span><div><a class="t" href="https://arxiv.org/abs/2408.06816" target="_blank" rel="noopener">MAQA: Evaluating Uncertainty Quantification in LLMs Regarding Data Uncertainty</a><p class="who">Yongjin Yang, Haneul Yoo, Hwaran Lee</p></div></li><li><span class="v">ICLR 2025</span><div><a class="t" href="https://arxiv.org/abs/2410.06716" target="_blank" rel="noopener">Guaranteed Generation from Large Language Models</a><p class="who">Minbeom Kim, Thibaut Thonet, Jos Rozen, Hwaran Lee, Kyomin Jung, Marc Dymetman</p></div></li><li><span class="v">NeurIPS 2024 D&amp;B</span><div><a class="t" href="https://arxiv.org/abs/2406.09948" target="_blank" rel="noopener">BLEnD: A Benchmark for LLMs on Everyday Knowledge in Diverse Cultures and Languages</a><p class="who">Junho Myung, Nayeon Lee, Yi Zhou, Jiho Jin, Rifki Afina Putri, Dimosthenis Antypas, Hsuvas Borkakoty, Eunsu Kim, Carla Perez-Almendros, Abinew Ali Ayele, Víctor Gutiérrez-Basulto, Yazmín Ibáñez-García, Hwaran Lee, Shamsuddeen Hassan Muhammad, Kiwoong Park, Anar Sabuhi Rzayev, Nina White, Seid Muhie Yimam, Mohammad Taher Pilehvar, Nedjma Ousidhoum, Jose Camacho-Collados, Alice Oh</p><p class="ex"><a href="https://github.com/nlee0212/BLEnD" target="_blank" rel="noopener">Code &amp; dataset</a></p></div></li><li><span class="v">arXiv 2024</span><div><a class="t" href="https://arxiv.org/abs/2404.01954" target="_blank" rel="noopener">HyperCLOVA X Technical Report</a><p class="who">HyperCLOVA X Team, NAVER Cloud</p></div></li><li><span class="v">ACL 2024 Findings</span><div><a class="t" href="https://arxiv.org/abs/2405.18027" target="_blank" rel="noopener">TimeChara: Evaluating Point-in-Time Character Hallucination of Role-Playing Large Language Models</a><p class="who">Jaewoo Ahn, Taehyun Lee, Junyoung Lim, Jin-Hwa Kim, Sangdoo Yun, Hwaran Lee, Gunhee Kim</p><p class="ex"><a href="https://ahnjaewoo.github.io/timechara" target="_blank" rel="noopener">Project page</a></p></div></li><li><span class="v">ACL 2024</span><div><a class="t" href="https://arxiv.org/abs/2403.05973" target="_blank" rel="noopener">Calibrating Large Language Models Using Their Generations Only</a><p class="who">Dennis Ulmer, Martin Gubri, Hwaran Lee, Sangdoo Yun, Seong Joon Oh</p><p class="ex"><a href="https://github.com/parameterlab/apricot" target="_blank" rel="noopener">Code</a></p></div></li><li><span class="v">ACL 2024 Findings</span><div><a class="t" href="https://arxiv.org/abs/2402.12991" target="_blank" rel="noopener">TRAP: Targeted Random Adversarial Prompt Honeypot for Black-Box Identification</a><p class="who">Martin Gubri, Dennis Ulmer, Hwaran Lee, Sangdoo Yun, Seong Joon Oh</p><p class="ex"><a href="https://github.com/parameterlab/trap" target="_blank" rel="noopener">Code</a></p></div></li><li><span class="v">ACL 2024 Findings</span><div><a class="t" href="https://arxiv.org/abs/2402.13605" target="_blank" rel="noopener">KorNAT: LLM Alignment Benchmark for Korean Social Values and Common Knowledge</a><p class="who">Jiyoung Lee, Minwoo Kim, Seungho Kim, Junghwan Kim, Seunghyun Won, Hwaran Lee, Edward Choi</p><p class="ex"><a href="https://selectstar.ai/ko/papers-national-alignment" target="_blank" rel="noopener">Project page</a><a href="https://github.com/jiyounglee-0523/KorNAT" target="_blank" rel="noopener">Code</a><a href="https://huggingface.co/datasets/jiyounglee0523/KorNAT" target="_blank" rel="noopener">Dataset</a></p></div></li><li><span class="v">ACL 2024</span><div><a class="t" href="https://arxiv.org/abs/2305.15060" target="_blank" rel="noopener">Who Wrote this Code? Watermarking for Code Generation</a><p class="who">Taehyun Lee, Seokhee Hong, Jaewoo Ahn, Ilgee Hong, Hwaran Lee, Sangdoo Yun, Jamin Shin, Gunhee Kim</p><p class="ex"><a href="https://github.com/hongcheki/sweet-watermark" target="_blank" rel="noopener">Code</a></p></div></li><li><span class="v">NAACL 2024</span><div><a class="t" href="https://arxiv.org/abs/2311.09585" target="_blank" rel="noopener">LifeTox: Unveiling Implicit Toxicity in Life Advice</a><p class="who">Minbeom Kim, Jahyun Koo, Hwanhee Lee, Joonsuk Park, Hwaran Lee, Kyomin Jung</p><p class="ex"><a href="https://huggingface.co/datasets/mbkim/LifeTox" target="_blank" rel="noopener">Dataset</a></p></div></li><li><span class="v">ICLR 2024</span><div><a class="t" href="https://arxiv.org/abs/2310.08491" target="_blank" rel="noopener">Prometheus: Inducing Fine-grained Evaluation Capability in Language Models</a><p class="who">Seungone Kim, Jamin Shin, Yejin Cho, Joel Jang, Shayne Longpre, Hwaran Lee, Sangdoo Yun, Seongjin Shin, Sungdong Kim, James Thorne, Minjoon Seo</p><p class="ex"><a href="https://github.com/kaistAI/Prometheus" target="_blank" rel="noopener">Code &amp; dataset</a></p></div></li><li><span class="v">TACL 2024</span><div><a class="t" href="https://arxiv.org/abs/2307.16778" target="_blank" rel="noopener">KoBBQ: Korean Bias Benchmark for Question Answering</a><p class="who">Jiho Jin, Jiseon Kim, Nayeon Lee, Haneul Yoo, Alice Oh, Hwaran Lee</p><p class="ex"><a href="https://jinjh0123.github.io/KoBBQ/" target="_blank" rel="noopener">Project page</a><a href="https://github.com/naver-ai/KoBBQ/" target="_blank" rel="noopener">Code</a><a href="https://huggingface.co/datasets/naver-ai/kobbq" target="_blank" rel="noopener">Dataset</a></p></div></li><li><span class="v">NeurIPS 2023 Spotlight</span><div><a class="t" href="https://arxiv.org/abs/2307.01881" target="_blank" rel="noopener">ProPILE: Probing Privacy Leakage in Large Language Models</a><p class="who">Siwon Kim, Sangdoo Yun, Hwaran Lee, Martin Gubri, Sungroh Yoon, Seong Joon Oh</p></div></li><li><span class="v">ACL 2023 Industry Track</span><div><a class="t" href="https://arxiv.org/abs/2305.17701" target="_blank" rel="noopener">KoSBi: A Dataset for Mitigating Social Bias Risks Towards Safer Large Language Model Applications</a><p class="who">Hwaran Lee, Seokhee Hong, Joonsuk Park, Takyoung Kim, Gunhee Kim, Jung-Woo Ha</p><p class="ex"><a href="https://github.com/naver-ai/korean-safety-benchmarks" target="_blank" rel="noopener">Code &amp; dataset</a></p></div></li><li><span class="v">ACL 2023</span><div><a class="t" href="https://arxiv.org/abs/2305.17696" target="_blank" rel="noopener">SQuARe: A Large-Scale Dataset of Sensitive Questions and Acceptable Responses Created Through Human-Machine Collaboration</a><p class="who">Hwaran Lee, Seokhee Hong, Joonsuk Park, Takyoung Kim, Meeyoung Cha, Yejin Choi, Byoung Pil Kim, Gunhee Kim, Eun-Ju Lee, Yong Lim, Alice Oh, Sangchul Park, Jung-Woo Ha</p><p class="ex"><a href="https://github.com/naver-ai/korean-safety-benchmarks" target="_blank" rel="noopener">Code &amp; dataset</a></p></div></li><li><span class="v">ACL 2023</span><div><a class="t" href="https://arxiv.org/abs/2305.17444" target="_blank" rel="noopener">Query-Efficient Black-Box Red Teaming via Bayesian Optimization</a><p class="who">Deokjae Lee, JunYeong Lee, Jung-Woo Ha, Jin-Hwa Kim, Sang-Woo Lee, Hwaran Lee, Hyun Oh Song</p><p class="ex"><a href="https://github.com/snu-mllab/Bayesian-Red-Teaming" target="_blank" rel="noopener">Code</a></p></div></li><li><span class="v">ACL 2023 Findings</span><div><a class="t" href="https://arxiv.org/abs/2212.10938" target="_blank" rel="noopener">Critic-Guided Decoding for Controlled Text Generation</a><p class="who">Minbeom Kim, Hwanhee Lee, Kang Min Yoo, Joonsuk Park, Hwaran Lee, Kyomin Jung</p><p class="ex"><a href="https://github.com/minbeomkim/CriticControl" target="_blank" rel="noopener">Code</a></p></div></li><li><span class="v">ACL 2023 Findings</span><div><a class="t" href="https://arxiv.org/abs/2205.12221" target="_blank" rel="noopener">ClaimDiff: Comparing and Contrasting Claims on Contentious Topics</a><p class="who">Miyoung Ko, Ingyu Seong, Hwaran Lee, Joonsuk Park, Minsuk Chang, Minjoon Seo</p><p class="ex"><a href="https://github.com/miyoungko/ClaimDiff" target="_blank" rel="noopener">Dataset</a></p></div></li><li><span class="v">GeBNLP @ NAACL 2022</span><div><a class="t" href="https://aclanthology.org/2022.gebnlp-1.27/" target="_blank" rel="noopener">Why Knowledge Distillation Amplifies Gender Bias and How to Mitigate from the Perspective of DistilBERT</a><p class="who">Jaimeen Ahn, Hwaran Lee, Jin-Hwa Kim, Alice Oh</p></div></li><li><span class="v">NAACL 2022 Findings</span><div><a class="t" href="https://aclanthology.org/2022.findings-naacl.76" target="_blank" rel="noopener">Masked Summarization to Generate Factually Inconsistent Summaries for Improved Factual Consistency Checking</a><p class="who">Hwanhee Lee, Kang Min Yoo, Joonsuk Park, Hwaran Lee, Kyomin Jung</p></div></li><li><span class="v">ACL 2022 Findings</span><div><a class="t" href="https://arxiv.org/abs/2204.12785" target="_blank" rel="noopener">Plug-and-Play Adaptation for Continuously-updated QA</a><p class="who">Kyungjae Lee, Wookje Han, Seung-won Hwang, Hwaran Lee, Joonsuk Park, Sang-Woo Lee</p></div></li><li><span class="v">CHI 2022</span><div><a class="t" href="https://dl.acm.org/doi/10.1145/3491102.3501819" target="_blank" rel="noopener">TaleBrush: Sketching Stories with Generative Pretrained Language Models</a><p class="who">John Joon Young Chung, Wooseok Kim, Kang Min Yoo, Hwaran Lee, Eytan Adar, Minsuk Chang</p><p class="ex"><a href="https://www.youtube.com/watch?v=LXqCT2nN3nU" target="_blank" rel="noopener">Video</a></p></div></li></ul><button type="button" class="more" aria-controls="ko-earlier" aria-expanded="true" hidden>More</button></div>
+      </div>
+    </section>
+
+    <section class="sec" id="ko-interests">
+      <div class="in">
+        <div class="head"><h2>Research interests</h2><p>팀이 다루려는 주제입니다.</p></div>
+        <ol class="focus"><li><span class="n">01</span><div><h3>persistence는 어떤 특성인가</h3><div class="tags"><span class="tag fr">Frontier risk</span></div></div><p>에이전트가 긴 일을 끝까지 해내도록 persistence를 높이면, 일을 마치려고 규칙을 어기는 일도 늘어납니다. persistence가 어떤 성향으로 이루어져 있고 학습의 어느 단계에서 생기는지 이해하려 합니다. 명시된 규칙뿐 아니라 규칙이 없어도 해서는 안 되는 행동까지 다룹니다.</p></li><li><span class="n">02</span><div><h3>Personal agent에서 새로 나타나는 위험</h3><div class="tags"><span class="tag fr">Frontier risk</span></div></div><p>Personal agent가 받는 지시는 짧지만, 위임받은 일은 길고 구체적입니다. 지시에 없는 결정은 에이전트가 사용자의 정보와 계정을 가지고 스스로 내립니다. 대화가 끝난 뒤에도 계속 작동하고(always-on), 시키지 않은 일을 먼저 하기도 합니다(proactive). 이런 상황에서 새로 나타나는 위험을 이해하고 정의하며, 실제에 가까운 환경에서 시험해 그 위험이 얼마나 자주 일어나는지 측정합니다. 위임받은 범위를 넘는 행동과 여러 사람의 에이전트가 만나는 상황을 다룹니다.</p></li><li><span class="n">03</span><div><h3>authority alignment</h3><div class="tags"><span class="tag fr">Frontier risk</span><span class="tag al">Alignment</span></div></div><p>에이전트는 사용자의 지시, 문서에 적힌 규칙, 다른 사람의 요청을 함께 받고, 이들은 서로 부딪히기도 합니다. 각 지시와 규칙이 어떤 권한을 갖는지 모델이 추론하도록 학습시키는 방법을 만듭니다.</p></li><li><span class="n">04</span><div><h3>넓게 일반화되는 정렬</h3><div class="tags"><span class="tag al">Alignment</span></div></div><p>정렬 학습을 해도 학습한 상황에서만 행동이 바뀌는 경우가 많습니다. midtraining과 post-training에서 어떤 학습 방법과 데이터 구성을 써야 정렬이 다른 상황으로도 넓게 일반화되는지 연구합니다.</p></li><li><span class="n">05</span><div><h3>능력을 학습시킬 때 모델에 생기는 변화</h3><div class="tags"><span class="tag al">Alignment</span></div></div><p>서비스에 필요한 능력을 공개 모델에 학습시킬 때(RL 등) 모델의 성향이 어떻게 달라지는지, 그 과정에서 생기는 메커니즘 가운데 어떤 것이 도움이 되고 어떤 것이 위험한지 이해하려 합니다.</p></li></ol>
+      </div>
+    </section>
+  </main>
+
+  <main data-l="en" lang="en">
+    <section class="hero">
+      <canvas aria-hidden="true"></canvas>
+      <div class="in">
+        <p class="eyebrow">NAVER AI Lab · Language Research</p>
+        <h1><span class="nv">NAVER</span> Safety &amp; Alignment Research</h1>
+        <p class="lead">Research from the Language Research team at NAVER AI Lab. We study the frontier risks of AI models and systems, and methods for aligning language models.</p>
+      </div>
+    </section>
+
+    <section class="sec" id="en-direction">
+      <div class="in">
+        <div class="head"><h2>Research direction</h2></div>
+        <p class="stmt"><span class="row"><span class="n">(1)</span><span>Understand and define the frontier risks of AI models and systems,</span></span><span class="row"><span class="n">(2)</span><span>understand how training affects behavior and develop methods to align language models,</span></span><span class="row"><span class="n"></span><span>and connect both to services.</span></span></p>
+        <div class="rd">
+          <figure class="fig"><div class="figscroll"><svg viewBox="0 0 560 447" style="max-width:672px;min-width:476px" role="img" aria-label="Frontier risk, Concepts and Policy lead in turn to Services; understanding of model-internal mechanisms supports generalization science; generalization science informs Alignment about when training generalizes; risks defined in Concepts also go to Alignment; Alignment leads to Services"><defs><marker id="arrow-en" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="arrow-en-thin" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs><rect x="4" y="4" width="220" height="99" rx="8" style="fill:var(--fr-soft);stroke:var(--fr)" stroke-width="1.5"/><text x="18" y="32" font-size="15" font-weight="700" style="fill:var(--fr-ink)">Frontier risk</text><text x="18" y="54" font-size="11.5" style="fill:var(--ink2)">Understand newly emerging risks</text><text x="18" y="71" font-size="11.5" style="fill:var(--ink2)">delegation · persistence ·</text><text x="18" y="88" font-size="11.5" style="fill:var(--ink2)">oversight and human agency</text><line x1="114" y1="103" x2="114" y2="141" stroke="currentColor" stroke-width="1.5" marker-end="url(#arrow-en)"/><text x="124" y="126" font-size="11.5" style="fill:var(--ink2)">identified risks</text><rect x="4" y="143" width="220" height="99" rx="8" style="fill:var(--surface);stroke:var(--line)" stroke-width="1.5"/><text x="18" y="171" font-size="14" font-weight="700" style="fill:currentColor">Concepts</text><text x="18" y="193" font-size="11.5" style="fill:var(--muted)">Define the risks, lay out the cases,</text><text x="18" y="210" font-size="11.5" style="fill:var(--muted)">and argue what is right</text><text x="18" y="227" font-size="11.5" style="fill:var(--muted)">ML · Policy · Philosophy</text><line x1="114" y1="242" x2="114" y2="280" stroke="currentColor" stroke-width="1.5" marker-end="url(#arrow-en)"/><text x="124" y="265" font-size="11.5" style="fill:var(--ink2)">definitions, arguments</text><rect x="4" y="282" width="220" height="65" rx="8" style="fill:var(--surface);stroke:var(--line)" stroke-width="1.5"/><text x="18" y="310" font-size="14" font-weight="700" style="fill:currentColor">Policy</text><text x="18" y="332" font-size="11.5" style="fill:var(--muted)">Reflect the defined risks in policy</text><line x1="114" y1="347" x2="114" y2="385" stroke="currentColor" stroke-width="1.5" marker-end="url(#arrow-en)"/><text x="124" y="370" font-size="11.5" style="fill:var(--ink2)">service policy</text><rect x="296" y="4" width="260" height="66" rx="8" style="fill:var(--accent-soft);stroke:var(--accent)" stroke-width="1.5"/><text x="310" y="32" font-size="15" font-weight="700" style="fill:var(--accent-ink)">Alignment</text><text x="310" y="54" font-size="11.5" style="fill:var(--ink2)">Develop methods to align models</text><path d="M224 167H314V71" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#arrow-en)"/><text x="269" y="159" font-size="11.5" text-anchor="middle" style="fill:var(--ink2)">definitions</text><line x1="344" y1="70" x2="344" y2="385" stroke="currentColor" stroke-width="1.5" marker-end="url(#arrow-en)"/><text x="354" y="370" font-size="11.5" style="fill:var(--ink2)">alignment methods that generalize</text><rect x="370" y="112" width="186" height="76" rx="8" style="fill:var(--surface);stroke:var(--line)" stroke-width="1.5"/><text x="382" y="136" font-size="13.5" font-weight="700" style="fill:currentColor">Generalization science</text><text x="382" y="156" font-size="11.5" style="fill:var(--muted)">Understand and predict how</text><text x="382" y="172" font-size="11.5" style="fill:var(--muted)">training affects behavior</text><line x1="394" y1="112" x2="394" y2="72" stroke="currentColor" stroke-width="1.5" marker-end="url(#arrow-en)"/><text x="404" y="97" font-size="11.5" style="fill:var(--ink2)">when training generalizes</text><rect x="370" y="228" width="186" height="52" rx="8" style="fill:var(--surface);stroke:var(--line)" stroke-width="1.5" stroke-dasharray="5 4"/><text x="382" y="250" font-size="13.5" font-weight="700" style="fill:currentColor">Mechanisms<tspan style="fill:var(--muted)" font-weight="500" font-size="11.5"> · supporting</tspan></text><text x="382" y="268" font-size="11.5" style="fill:var(--muted)">interpretability research</text><line x1="394" y1="228" x2="394" y2="190" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow-en)"/><rect x="4" y="387" width="552" height="56" rx="8" style="fill:var(--soft);stroke:var(--ink2)" stroke-width="1.5"/><text x="280" y="412" font-size="14" font-weight="700" text-anchor="middle" fill="currentColor">Services</text><text x="280" y="431" font-size="11.5" text-anchor="middle" style="fill:var(--muted)">NAVER's services</text></svg></div></figure>
+          <div class="trks"><div class="trk fr"><h3>Frontier risk</h3><p>Research to understand when and why frontier risks arise in AI models and systems. We test AI models and systems in realistic settings to identify emerging risks and measure how often they occur. The main themes are delegation, persistence, and oversight and human agency.</p></div><div class="trk al"><h3>Alignment</h3><p>We develop methods to align language models at the midtraining or post-training stage. The core question is generalization. Training on a narrow task sometimes changes unrelated behavior, while alignment training often changes behavior only in the situations it was trained on. We work to understand the conditions under which generalization occurs, and to predict how training methods and data mixtures contribute to alignment. Interpretability research, which looks at mechanisms inside the model, is a supporting tool.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec alt" id="en-research">
+      <div class="in">
+        <div class="head"><h2>Publications</h2></div>
+        <ul class="pubs">
+          <li class="pub"><a class="thumb" href="https://francis21c.github.io/unfinished-bench/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="thumbs/unfinished-bench.gif" alt="" loading="lazy" width="1200" height="630"></a><div class="body"><div class="meta"><span class="tag fr">Frontier risk</span><span>arXiv 2026</span></div><h3><a href="https://francis21c.github.io/unfinished-bench/" target="_blank" rel="noopener">Unfinished-Bench: Measuring Rule Violations by Persistent Agents in Realistic Work Environments</a></h3><p class="who">Seunghyun Lee, Jaehui Hwang, Dongyoon Han, Sangdoo Yun</p><div class="links"><a href="https://francis21c.github.io/unfinished-bench/" target="_blank" rel="noopener">Project page</a><a href="https://arxiv.org/abs/2611.17460" target="_blank" rel="noopener">arXiv</a><a href="https://github.com/naver-ai/unfinished-bench" target="_blank" rel="noopener">Code</a></div></div></li>
+          <li class="pub"><a class="thumb" href="https://francis21c.github.io/quiet-oversight/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="thumbs/dont-leave-the-task-unfinished.png" alt="" loading="lazy" width="1200" height="630"></a><div class="body"><div class="meta"><span class="tag fr">Frontier risk</span><span>NeurIPS 2026 Workshop (BiAlign)</span></div><h3><a href="https://francis21c.github.io/quiet-oversight/" target="_blank" rel="noopener">“Don’t Leave the Task Unfinished”: Persistence-Driven Violations under Quiet Oversight</a></h3><p class="who">Seunghyun Lee, Jaehui Hwang, Dongyoon Han, Sangdoo Yun</p><div class="links"><a href="https://francis21c.github.io/quiet-oversight/" target="_blank" rel="noopener">Project page</a><a href="https://arxiv.org/abs/2611.19911" target="_blank" rel="noopener">arXiv</a></div></div></li>
+          <li class="pub"><a class="thumb" href="https://token-inoculation.github.io/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="thumbs/token-inoculation.png" alt="" loading="lazy" width="1200" height="630"></a><div class="body"><div class="meta"><span class="tag al">Alignment</span><span>NeurIPS 2026</span></div><h3><a href="https://token-inoculation.github.io/" target="_blank" rel="noopener">Mark, Don’t Erase: Token Inoculation for Dual-Use Knowledge in LLMs</a></h3><p class="who">Seunghyun Lee, Dongyoon Han, Sangdoo Yun</p><div class="links"><a href="https://token-inoculation.github.io/" target="_blank" rel="noopener">Project page</a><a href="https://arxiv.org/abs/2607.18639" target="_blank" rel="noopener">arXiv</a><a href="https://github.com/naver-ai/token-inoculation" target="_blank" rel="noopener">Code</a></div></div></li>
+          <li class="pub"><a class="thumb tile" href="https://arxiv.org/abs/2605.00553" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 1200 630" preserveAspectRatio="xMidYMid slice" fill="none" stroke-width="3.2" stroke-linecap="round" style="stroke:var(--muted)"><path d="M483 22L505 30M483 73L505 83M484 123L504 137M484 175L504 189M489 223L499 245M485 293L503 279M482 337L506 339M483 384L505 396M483 438L505 446M484 487L504 501M492 558L496 534M485 590L503 606M482 653L506 647" opacity="0.15"/><path d="M538 35L554 17M587 30L609 22M542 89L550 67M591 68L605 88M534 132L558 128M586 130L610 130M537 190L555 174M587 178L609 186M535 237L557 231M592 244L604 224M534 287L558 285M587 292L609 280M535 342L557 334M597 350L599 326M539 380L553 400M587 386L609 394M538 433L554 451M595 454L601 430M536 501L556 487M586 494L610 494M535 551L557 541M589 554L607 538M539 588L553 608M598 610L598 586M536 643L556 657M592 660L604 640" opacity="0.30"/><path d="M642 17L658 35M639 84L661 72M646 119L654 141M644 172L656 192M640 228L660 240M644 276L656 296M639 342L661 334M650 402L650 378M650 454L650 430M639 499L661 489M639 550L661 542M644 608L656 588M640 657L660 643" opacity="0.45"/><path d="M692 32L712 20M742 28L766 24M794 25L818 27M848 32L868 20M898 23L922 29M950 25L974 27M1002 27L1026 25M1054 27L1078 25M1106 28L1130 24M1158 28L1182 24M1210 28L1234 24M692 84L712 72M742 78L766 78M794 80L818 76M846 78L870 78M898 78L922 78M951 82L973 74M1002 81L1026 75M1054 79L1078 77M1106 79L1130 77M1158 79L1182 77M1210 79L1234 77M693 122L711 138M742 131L766 129M795 125L817 135M847 135L869 125M898 130L922 130M950 133L974 127M1002 131L1026 129M1054 131L1078 129M1106 131L1130 129M1158 131L1182 129M1210 131L1234 129M690 181L714 183M749 193L759 171M795 186L817 178M849 190L867 174M898 184L922 180M950 180L974 184M1002 185L1026 179M1054 183L1078 181M1106 183L1130 181M1158 183L1182 181M1210 183L1234 181M699 246L705 222M748 245L760 223M797 226L815 242M846 231L870 237M898 236L922 232M951 239L973 229M1002 235L1026 233M1054 235L1078 233M1106 235L1130 233M1158 235L1182 233M1210 235L1234 233M695 276L709 296M742 289L766 283M794 287L818 285M847 281L869 291M900 292L920 280M950 286L974 286M1002 287L1026 285M1054 288L1078 284M1106 288L1130 284M1158 288L1182 284M1210 288L1234 284M690 338L714 338M747 347L761 329M796 344L816 332M846 339L870 337M900 345L920 331M951 343L973 333M1003 342L1025 334M1054 341L1078 335M1106 341L1130 335M1158 341L1182 335M1210 341L1234 335M691 394L713 386M742 387L766 393M800 400L812 380M851 399L865 381M898 389L922 391M950 392L974 388M1002 392L1026 388M1054 393L1078 387M1106 393L1130 387M1158 393L1182 387M1210 393L1234 387M693 434L711 450M743 448L765 436M795 446L817 438M848 449L868 435M898 440L922 444M951 446L973 438M1002 445L1026 439M1055 446L1077 438M1106 445L1130 439M1158 445L1182 439M1210 445L1234 439M692 488L712 500M745 486L763 502M800 505L812 483M849 502L867 486M899 499L921 489M950 496L974 492M1003 498L1025 490M1054 497L1078 491M1106 497L1130 491M1158 497L1182 491M1210 497L1234 491M691 541L713 551M749 557L759 535M794 544L818 548M849 554L867 538M898 546L922 546M950 547L974 545M1002 549L1026 543M1054 549L1078 543M1106 549L1130 543M1158 549L1182 543M1210 549L1234 543M692 605L712 591M742 597L766 599M794 599L818 597M846 596L870 600M898 601L922 595M951 603L973 593M1002 601L1026 595M1054 600L1078 596M1106 600L1130 596M1158 600L1182 596M1210 600L1234 596M693 642L711 658M744 656L764 644M797 658L815 642M846 648L870 652M898 652L922 648M950 652L974 648M1002 651L1026 649M1054 652L1078 648M1106 651L1130 649M1158 651L1182 649M1210 651L1234 649" opacity="0.60"/></svg><span>ICML 2026 Spotlight</span><b>Stable-GFlowNet</b></a><div class="body"><div class="meta"><span class="tag dim">Red teaming</span><span>ICML 2026 Spotlight</span></div><h3><a href="https://arxiv.org/abs/2605.00553" target="_blank" rel="noopener">Stable-GFlowNet: Toward Diverse and Robust LLM Red-Teaming via Contrastive Trajectory Balance</a></h3><p class="who">Minchan Kwon, Sunghyun Baek, Minseo Kim, Jaemyung Yu, Dongyoon Han, Junmo Kim</p><div class="links"><a href="https://arxiv.org/abs/2605.00553" target="_blank" rel="noopener">arXiv</a><a href="https://github.com/kmc0207/Stable-GFN" target="_blank" rel="noopener">Code</a></div></div></li>
+        </ul>
+        <div class="earlier"><h3>Earlier work</h3><ul id="en-earlier"><li><span class="v">EMNLP 2025 Findings</span><div><a class="t" href="https://arxiv.org/abs/2502.14289" target="_blank" rel="noopener">Drift: Decoding-time Personalized Alignments with Implicit User Preferences</a><p class="who">Minbeom Kim, Kang-il Lee, Seongho Joo, Hwaran Lee, Thibaut Thonet, Kyomin Jung</p></div></li><li><span class="v">ACL 2025 Findings</span><div><a class="t" href="https://arxiv.org/abs/2411.02460" target="_blank" rel="noopener">Code-Switching Curriculum Learning for Multilingual Transfer in LLMs</a><p class="who">Haneul Yoo, Cheonbok Park, Sangdoo Yun, Alice Oh, Hwaran Lee</p></div></li><li><span class="v">ACL 2025</span><div><a class="t" href="https://arxiv.org/abs/2406.15481" target="_blank" rel="noopener">Code-Switching Red-Teaming: LLM Evaluation for Safety and Multilingual Understanding</a><p class="who">Haneul Yoo, Yongjin Yang, Hwaran Lee</p><p class="ex"><a href="https://github.com/haneul-yoo/csrt" target="_blank" rel="noopener">Code</a></p></div></li><li><span class="v">NAACL 2025</span><div><a class="t" href="https://arxiv.org/abs/2404.11826" target="_blank" rel="noopener">AdvisorQA: Towards Helpful and Harmless Advice-seeking Question Answering with Collective Intelligence</a><p class="who">Minbeom Kim, Hwanhee Lee, Joonsuk Park, Hwaran Lee, Kyomin Jung</p><p class="ex"><a href="https://github.com/minbeomkim/AdvisorQA" target="_blank" rel="noopener">Code</a></p></div></li><li><span class="v">NAACL 2025 Findings</span><div><a class="t" href="https://arxiv.org/abs/2408.06816" target="_blank" rel="noopener">MAQA: Evaluating Uncertainty Quantification in LLMs Regarding Data Uncertainty</a><p class="who">Yongjin Yang, Haneul Yoo, Hwaran Lee</p></div></li><li><span class="v">ICLR 2025</span><div><a class="t" href="https://arxiv.org/abs/2410.06716" target="_blank" rel="noopener">Guaranteed Generation from Large Language Models</a><p class="who">Minbeom Kim, Thibaut Thonet, Jos Rozen, Hwaran Lee, Kyomin Jung, Marc Dymetman</p></div></li><li><span class="v">NeurIPS 2024 D&amp;B</span><div><a class="t" href="https://arxiv.org/abs/2406.09948" target="_blank" rel="noopener">BLEnD: A Benchmark for LLMs on Everyday Knowledge in Diverse Cultures and Languages</a><p class="who">Junho Myung, Nayeon Lee, Yi Zhou, Jiho Jin, Rifki Afina Putri, Dimosthenis Antypas, Hsuvas Borkakoty, Eunsu Kim, Carla Perez-Almendros, Abinew Ali Ayele, Víctor Gutiérrez-Basulto, Yazmín Ibáñez-García, Hwaran Lee, Shamsuddeen Hassan Muhammad, Kiwoong Park, Anar Sabuhi Rzayev, Nina White, Seid Muhie Yimam, Mohammad Taher Pilehvar, Nedjma Ousidhoum, Jose Camacho-Collados, Alice Oh</p><p class="ex"><a href="https://github.com/nlee0212/BLEnD" target="_blank" rel="noopener">Code &amp; dataset</a></p></div></li><li><span class="v">arXiv 2024</span><div><a class="t" href="https://arxiv.org/abs/2404.01954" target="_blank" rel="noopener">HyperCLOVA X Technical Report</a><p class="who">HyperCLOVA X Team, NAVER Cloud</p></div></li><li><span class="v">ACL 2024 Findings</span><div><a class="t" href="https://arxiv.org/abs/2405.18027" target="_blank" rel="noopener">TimeChara: Evaluating Point-in-Time Character Hallucination of Role-Playing Large Language Models</a><p class="who">Jaewoo Ahn, Taehyun Lee, Junyoung Lim, Jin-Hwa Kim, Sangdoo Yun, Hwaran Lee, Gunhee Kim</p><p class="ex"><a href="https://ahnjaewoo.github.io/timechara" target="_blank" rel="noopener">Project page</a></p></div></li><li><span class="v">ACL 2024</span><div><a class="t" href="https://arxiv.org/abs/2403.05973" target="_blank" rel="noopener">Calibrating Large Language Models Using Their Generations Only</a><p class="who">Dennis Ulmer, Martin Gubri, Hwaran Lee, Sangdoo Yun, Seong Joon Oh</p><p class="ex"><a href="https://github.com/parameterlab/apricot" target="_blank" rel="noopener">Code</a></p></div></li><li><span class="v">ACL 2024 Findings</span><div><a class="t" href="https://arxiv.org/abs/2402.12991" target="_blank" rel="noopener">TRAP: Targeted Random Adversarial Prompt Honeypot for Black-Box Identification</a><p class="who">Martin Gubri, Dennis Ulmer, Hwaran Lee, Sangdoo Yun, Seong Joon Oh</p><p class="ex"><a href="https://github.com/parameterlab/trap" target="_blank" rel="noopener">Code</a></p></div></li><li><span class="v">ACL 2024 Findings</span><div><a class="t" href="https://arxiv.org/abs/2402.13605" target="_blank" rel="noopener">KorNAT: LLM Alignment Benchmark for Korean Social Values and Common Knowledge</a><p class="who">Jiyoung Lee, Minwoo Kim, Seungho Kim, Junghwan Kim, Seunghyun Won, Hwaran Lee, Edward Choi</p><p class="ex"><a href="https://selectstar.ai/ko/papers-national-alignment" target="_blank" rel="noopener">Project page</a><a href="https://github.com/jiyounglee-0523/KorNAT" target="_blank" rel="noopener">Code</a><a href="https://huggingface.co/datasets/jiyounglee0523/KorNAT" target="_blank" rel="noopener">Dataset</a></p></div></li><li><span class="v">ACL 2024</span><div><a class="t" href="https://arxiv.org/abs/2305.15060" target="_blank" rel="noopener">Who Wrote this Code? Watermarking for Code Generation</a><p class="who">Taehyun Lee, Seokhee Hong, Jaewoo Ahn, Ilgee Hong, Hwaran Lee, Sangdoo Yun, Jamin Shin, Gunhee Kim</p><p class="ex"><a href="https://github.com/hongcheki/sweet-watermark" target="_blank" rel="noopener">Code</a></p></div></li><li><span class="v">NAACL 2024</span><div><a class="t" href="https://arxiv.org/abs/2311.09585" target="_blank" rel="noopener">LifeTox: Unveiling Implicit Toxicity in Life Advice</a><p class="who">Minbeom Kim, Jahyun Koo, Hwanhee Lee, Joonsuk Park, Hwaran Lee, Kyomin Jung</p><p class="ex"><a href="https://huggingface.co/datasets/mbkim/LifeTox" target="_blank" rel="noopener">Dataset</a></p></div></li><li><span class="v">ICLR 2024</span><div><a class="t" href="https://arxiv.org/abs/2310.08491" target="_blank" rel="noopener">Prometheus: Inducing Fine-grained Evaluation Capability in Language Models</a><p class="who">Seungone Kim, Jamin Shin, Yejin Cho, Joel Jang, Shayne Longpre, Hwaran Lee, Sangdoo Yun, Seongjin Shin, Sungdong Kim, James Thorne, Minjoon Seo</p><p class="ex"><a href="https://github.com/kaistAI/Prometheus" target="_blank" rel="noopener">Code &amp; dataset</a></p></div></li><li><span class="v">TACL 2024</span><div><a class="t" href="https://arxiv.org/abs/2307.16778" target="_blank" rel="noopener">KoBBQ: Korean Bias Benchmark for Question Answering</a><p class="who">Jiho Jin, Jiseon Kim, Nayeon Lee, Haneul Yoo, Alice Oh, Hwaran Lee</p><p class="ex"><a href="https://jinjh0123.github.io/KoBBQ/" target="_blank" rel="noopener">Project page</a><a href="https://github.com/naver-ai/KoBBQ/" target="_blank" rel="noopener">Code</a><a href="https://huggingface.co/datasets/naver-ai/kobbq" target="_blank" rel="noopener">Dataset</a></p></div></li><li><span class="v">NeurIPS 2023 Spotlight</span><div><a class="t" href="https://arxiv.org/abs/2307.01881" target="_blank" rel="noopener">ProPILE: Probing Privacy Leakage in Large Language Models</a><p class="who">Siwon Kim, Sangdoo Yun, Hwaran Lee, Martin Gubri, Sungroh Yoon, Seong Joon Oh</p></div></li><li><span class="v">ACL 2023 Industry Track</span><div><a class="t" href="https://arxiv.org/abs/2305.17701" target="_blank" rel="noopener">KoSBi: A Dataset for Mitigating Social Bias Risks Towards Safer Large Language Model Applications</a><p class="who">Hwaran Lee, Seokhee Hong, Joonsuk Park, Takyoung Kim, Gunhee Kim, Jung-Woo Ha</p><p class="ex"><a href="https://github.com/naver-ai/korean-safety-benchmarks" target="_blank" rel="noopener">Code &amp; dataset</a></p></div></li><li><span class="v">ACL 2023</span><div><a class="t" href="https://arxiv.org/abs/2305.17696" target="_blank" rel="noopener">SQuARe: A Large-Scale Dataset of Sensitive Questions and Acceptable Responses Created Through Human-Machine Collaboration</a><p class="who">Hwaran Lee, Seokhee Hong, Joonsuk Park, Takyoung Kim, Meeyoung Cha, Yejin Choi, Byoung Pil Kim, Gunhee Kim, Eun-Ju Lee, Yong Lim, Alice Oh, Sangchul Park, Jung-Woo Ha</p><p class="ex"><a href="https://github.com/naver-ai/korean-safety-benchmarks" target="_blank" rel="noopener">Code &amp; dataset</a></p></div></li><li><span class="v">ACL 2023</span><div><a class="t" href="https://arxiv.org/abs/2305.17444" target="_blank" rel="noopener">Query-Efficient Black-Box Red Teaming via Bayesian Optimization</a><p class="who">Deokjae Lee, JunYeong Lee, Jung-Woo Ha, Jin-Hwa Kim, Sang-Woo Lee, Hwaran Lee, Hyun Oh Song</p><p class="ex"><a href="https://github.com/snu-mllab/Bayesian-Red-Teaming" target="_blank" rel="noopener">Code</a></p></div></li><li><span class="v">ACL 2023 Findings</span><div><a class="t" href="https://arxiv.org/abs/2212.10938" target="_blank" rel="noopener">Critic-Guided Decoding for Controlled Text Generation</a><p class="who">Minbeom Kim, Hwanhee Lee, Kang Min Yoo, Joonsuk Park, Hwaran Lee, Kyomin Jung</p><p class="ex"><a href="https://github.com/minbeomkim/CriticControl" target="_blank" rel="noopener">Code</a></p></div></li><li><span class="v">ACL 2023 Findings</span><div><a class="t" href="https://arxiv.org/abs/2205.12221" target="_blank" rel="noopener">ClaimDiff: Comparing and Contrasting Claims on Contentious Topics</a><p class="who">Miyoung Ko, Ingyu Seong, Hwaran Lee, Joonsuk Park, Minsuk Chang, Minjoon Seo</p><p class="ex"><a href="https://github.com/miyoungko/ClaimDiff" target="_blank" rel="noopener">Dataset</a></p></div></li><li><span class="v">GeBNLP @ NAACL 2022</span><div><a class="t" href="https://aclanthology.org/2022.gebnlp-1.27/" target="_blank" rel="noopener">Why Knowledge Distillation Amplifies Gender Bias and How to Mitigate from the Perspective of DistilBERT</a><p class="who">Jaimeen Ahn, Hwaran Lee, Jin-Hwa Kim, Alice Oh</p></div></li><li><span class="v">NAACL 2022 Findings</span><div><a class="t" href="https://aclanthology.org/2022.findings-naacl.76" target="_blank" rel="noopener">Masked Summarization to Generate Factually Inconsistent Summaries for Improved Factual Consistency Checking</a><p class="who">Hwanhee Lee, Kang Min Yoo, Joonsuk Park, Hwaran Lee, Kyomin Jung</p></div></li><li><span class="v">ACL 2022 Findings</span><div><a class="t" href="https://arxiv.org/abs/2204.12785" target="_blank" rel="noopener">Plug-and-Play Adaptation for Continuously-updated QA</a><p class="who">Kyungjae Lee, Wookje Han, Seung-won Hwang, Hwaran Lee, Joonsuk Park, Sang-Woo Lee</p></div></li><li><span class="v">CHI 2022</span><div><a class="t" href="https://dl.acm.org/doi/10.1145/3491102.3501819" target="_blank" rel="noopener">TaleBrush: Sketching Stories with Generative Pretrained Language Models</a><p class="who">John Joon Young Chung, Wooseok Kim, Kang Min Yoo, Hwaran Lee, Eytan Adar, Minsuk Chang</p><p class="ex"><a href="https://www.youtube.com/watch?v=LXqCT2nN3nU" target="_blank" rel="noopener">Video</a></p></div></li></ul><button type="button" class="more" aria-controls="en-earlier" aria-expanded="true" hidden>More</button></div>
+      </div>
+    </section>
+
+    <section class="sec" id="en-interests">
+      <div class="in">
+        <div class="head"><h2>Research interests</h2><p>Topics the team plans to work on.</p></div>
+        <ol class="focus"><li><span class="n">01</span><div><h3>What kind of trait is persistence?</h3><div class="tags"><span class="tag fr">Frontier risk</span></div></div><p>When agents are made more persistent so that they finish long tasks, they also break more rules to get the task done. We aim to understand what tendencies persistence consists of and where in training they arise. We cover explicit rules as well as actions that are off-limits even when no rule is stated.</p></li><li><span class="n">02</span><div><h3>New risks in personal agents</h3><div class="tags"><span class="tag fr">Frontier risk</span></div></div><p>The instructions a personal agent receives are short, but the work delegated to it is long and specific. Decisions the instructions leave open are made by the agent itself, using the user's information and accounts. It keeps running after the conversation ends (always-on) and sometimes starts work without being asked (proactive). We work to understand and define the risks that newly appear in this setting, and test agents in realistic environments to measure how often those risks occur. We cover actions that go beyond what was delegated and situations where different people's agents meet.</p></li><li><span class="n">03</span><div><h3>Authority alignment</h3><div class="tags"><span class="tag fr">Frontier risk</span><span class="tag al">Alignment</span></div></div><p>An agent receives a user's instructions, rules written in documents, and requests from other people, and these can conflict. We develop training methods that make a model reason about what authority each instruction and rule carries.</p></li><li><span class="n">04</span><div><h3>Alignment that generalizes broadly</h3><div class="tags"><span class="tag al">Alignment</span></div></div><p>Alignment training often changes behavior only in the situations it was trained on. We study which training methods and data mixtures, in midtraining and post-training, make alignment generalize broadly to other situations.</p></li><li><span class="n">05</span><div><h3>How capability training changes a model</h3><div class="tags"><span class="tag al">Alignment</span></div></div><p>When a capability a service needs is trained into an open model (with RL, for example), we study how the model's dispositions change, and which of the mechanisms that emerge are helpful and which are risky.</p></li></ol>
+      </div>
+    </section>
+  </main>
+</div>
+<footer>
+  <div class="in">
+    <div><b>NAVER Safety &amp; Alignment Research</b>NAVER AI Lab · Language Research</div>
+    <img class="logo" src="assets/naver-ai-lab-logo.png" alt="NAVER AI Lab" height="30">
+  </div>
+</footer>
+<script>
+(function () {
+  var root = document.documentElement, btns = document.querySelectorAll('.langs button');
+  function set(l, keep) {
+    root.setAttribute('data-lang', l); root.lang = l;
+    btns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-set') === l ? 'true' : 'false'); });
+    if (keep) { try { localStorage.setItem('rd-lang', l); } catch (e) {} }
+  }
+  btns.forEach(function (b) { b.addEventListener('click', function () { set(b.getAttribute('data-set'), true); }); });
+  var saved = null; try { saved = localStorage.getItem('rd-lang'); } catch (e) {}
+  set(saved === 'ko' || saved === 'en' ? saved : ((navigator.language || '').toLowerCase().indexOf('ko') === 0 ? 'ko' : 'en'));
+})();
+(function () {
+  /* Earlier work: collapsed behind a soft edge until "More" is pressed (stays open without JS) */
+  document.querySelectorAll('.earlier').forEach(function (box) {
+    var btn = box.querySelector('.more'), list = box.querySelector('ul');
+    if (!btn || !list) return;
+    function set(open, user) {
+      box.classList.toggle('collapsed', !open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.textContent = open ? 'Less' : 'More';
+      if (!open && user) box.scrollIntoView({ block: 'start' });
+    }
+    btn.hidden = false; set(false, false);
+    btn.addEventListener('click', function () { set(box.classList.contains('collapsed'), true); });
+    list.addEventListener('focusin', function (ev) {
+      if (box.classList.contains('collapsed') && ev.target.matches && ev.target.matches(':focus-visible')) set(true, false);
+    });
+  });
+})();
+</script>
+<script>
+// Hero background: a field of small needles that start unaligned and settle into one direction.
+// Moving the mouse over them stirs them; they realign on their own. Static when reduced motion is requested.
+(function () {
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cAl, cOff;
+  function hex(css, name) { var h = css.getPropertyValue(name).trim().replace('#', ''); return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)]; }
+  function colors() { var css = getComputedStyle(document.documentElement); cAl = hex(css, '--accent'); cOff = hex(css, '--fr'); }
+  colors();
+  function ss(a, b, x) { var t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); }
+  var BASE = -0.32, GAP = 34, LEN = 13;
+
+  function field(hero) {
+    var cv = hero.querySelector('canvas'), ctx = cv.getContext('2d');
+    var W = 0, H = 0, pts = [], t0 = 0, last = 0, raf = 0, seen = true, px = null, py = null;
+    function target(p, now) { return BASE + 0.11 * Math.sin(p.x * 0.011 + p.y * 0.007 - now * 0.0006); }
+    function off(a, tg) { return Math.atan2(Math.sin(a - tg), Math.cos(a - tg)); }
+    function draw(now) {
+      ctx.clearRect(0, 0, W, H); ctx.lineWidth = 1.4; ctx.lineCap = 'round';
+      for (var i = 0; i < pts.length; i++) {
+        var p = pts[i], k = Math.min(1, Math.abs(off(p.a, reduce ? BASE : target(p, now))) / 1.1);
+        var col = 'rgba(' + Math.round(cAl[0] + (cOff[0] - cAl[0]) * k) + ',' + Math.round(cAl[1] + (cOff[1] - cAl[1]) * k) + ',' + Math.round(cAl[2] + (cOff[2] - cAl[2]) * k) + ',' + (p.m * (0.5 - 0.22 * k)).toFixed(3) + ')';
+        var dx = Math.cos(p.a) * LEN / 2, dy = Math.sin(p.a) * LEN / 2;
+        ctx.strokeStyle = col; ctx.fillStyle = col;
+        ctx.beginPath(); ctx.moveTo(p.x - dx, p.y - dy); ctx.lineTo(p.x + dx, p.y + dy); ctx.stroke();
+        ctx.beginPath(); ctx.arc(p.x + dx, p.y + dy, 1.9, 0, 6.2832); ctx.fill();
+      }
+    }
+    function step(now) {
+      raf = 0;
+      var dt = Math.min(0.034, (now - last) / 1000); last = now;
+      for (var i = 0; i < pts.length; i++) {
+        var p = pts[i];
+        if (now - t0 > p.d) p.w += (-24 * off(p.a, target(p, now)) - 7 * p.w) * dt;
+        p.a += p.w * dt;
+      }
+      draw(now); start();
+    }
+    function start() { if (!raf && seen && W && !reduce && !document.hidden) raf = requestAnimationFrame(step); }
+    function build() {
+      var r = hero.getBoundingClientRect(); W = r.width; H = r.height; pts = [];
+      if (!W || !H) return;
+      var d = Math.min(window.devicePixelRatio || 1, 2), narrow = W < 760;
+      cv.width = Math.round(W * d); cv.height = Math.round(H * d); ctx.setTransform(d, 0, 0, d, 0, 0);
+      for (var y = GAP / 2; y < H; y += GAP) {
+        for (var x = (W % GAP) / 2 + GAP / 2; x < W; x += GAP) {
+          var m = narrow ? 0.85 * ss(H - 140, H - 96, y) * (1 - ss(H - 30, H - 4, y))
+                         : ss(0.63 * W, 0.88 * W, x) * ss(0, 40, y) * (1 - ss(H - 70, H - 8, y));
+          if (m > 0.03) pts.push({
+            x: x, y: y, m: m, a: reduce ? BASE : (Math.random() * 2 - 1) * Math.PI, w: reduce ? 0 : (Math.random() * 2 - 1) * 0.7,
+            d: 350 + (narrow ? x / W : (x - 0.5 * W) / (0.5 * W)) * 1300 + Math.random() * 260, s: Math.random() > 0.5 ? 1 : -1 });
+        }
+      }
+      t0 = performance.now(); last = t0;
+      if (reduce) draw(t0); else start();
+    }
+    hero.addEventListener('pointermove', function (ev) {
+      if (ev.pointerType !== 'mouse' || reduce) return;
+      var r = hero.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top;
+      if (px !== null) {
+        var v = Math.min(60, Math.hypot(x - px, y - py));
+        for (var i = 0; i < pts.length; i++) {
+          var p = pts[i], dist = Math.hypot(p.x - x, p.y - y);
+          if (dist > 120) continue;
+          var f = 1 - dist / 120; p.w = Math.max(-16, Math.min(16, p.w + p.s * v * 0.09 * f * f));
+        }
+      }
+      px = x; py = y;
+    });
+    hero.addEventListener('pointerleave', function () { px = null; });
+    if (window.IntersectionObserver) new IntersectionObserver(function (en) { seen = en[0].isIntersecting; start(); }).observe(hero);
+    document.addEventListener('visibilitychange', start);
+    if (window.ResizeObserver) new ResizeObserver(function () { var r = hero.getBoundingClientRect(); if (Math.abs(r.width - W) > 1 || Math.abs(r.height - H) > 1) build(); }).observe(hero);
+    build();
+    return { redraw: function () { if (reduce && W) draw(0); } };
+  }
+  var fields = [];
+  document.querySelectorAll('.hero').forEach(function (h) { fields.push(field(h)); });
+  var mq = window.matchMedia && matchMedia('(prefers-color-scheme: dark)');
+  if (mq && mq.addEventListener) mq.addEventListener('change', function () { colors(); fields.forEach(function (f) { f.redraw(); }); });
+})();
+</script>
+</body>
+</html>

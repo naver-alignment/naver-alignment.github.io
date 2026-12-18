@@ -98,24 +98,25 @@ h1 { margin-top: 18px; font-size: clamp(2.2rem, 6.4vw, 4.3rem); line-height: 1.0
 .tag.m { background: var(--surface); color: var(--ink); border: 1px solid var(--ink2); padding: 1px 9px; }
 
 /* publications */
-.pubs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
-.pub { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; transition: transform .18s, box-shadow .18s; }
+.pubs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 1020px) { .pubs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.pub { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; transition: transform .18s, box-shadow .18s; }
 .pub:hover { transform: translateY(-3px); box-shadow: 0 14px 34px var(--shadow); }
 .pub .thumb { display: block; aspect-ratio: 1200 / 630; background: #fff; border-bottom: 1px solid var(--line); text-decoration: none; }
 .pub .thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.pub .thumb.tile { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; padding: 26px 28px; background: var(--soft); color: var(--ink); }
+.pub .thumb.tile { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; padding: 16px 18px; background: var(--soft); color: var(--ink); }
 .pub .thumb.tile svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .pub .thumb.tile b, .pub .thumb.tile span { position: relative; }
-.pub .thumb.tile b { font-size: clamp(1.6rem, 3.4vw, 2.3rem); line-height: 1.1; letter-spacing: -.03em; font-weight: 750; }
-.pub .thumb.tile span { font-size: .8rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
-.pub .body { flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 20px 22px 22px; }
-.pub .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; font-size: .84rem; font-weight: 600; color: var(--muted); }
-.pub h3 { font-size: 1.1rem; line-height: 1.38; letter-spacing: -.012em; font-weight: 700; }
+.pub .thumb.tile b { font-size: clamp(1.25rem, 2.1vw, 1.6rem); line-height: 1.1; letter-spacing: -.03em; font-weight: 750; }
+.pub .thumb.tile span { font-size: .7rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+.pub .body { flex: 1; display: flex; flex-direction: column; gap: 6px; padding: 14px 16px 16px; }
+.pub .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-size: .76rem; font-weight: 600; color: var(--muted); }
+.pub h3 { font-size: .97rem; line-height: 1.36; letter-spacing: -.012em; font-weight: 700; }
 .pub h3 a { text-decoration: none; }
 .pub h3 a:hover { color: var(--accent-ink); }
-.pub .who { font-size: .87rem; color: var(--muted); }
-.pub .links { margin-top: auto; padding-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; }
-.pub .links a { font-size: .82rem; font-weight: 600; text-decoration: none; padding: 5px 13px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink); }
+.pub .who { font-size: .8rem; color: var(--muted); }
+.pub .links { margin-top: auto; padding-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; }
+.pub .links a { font-size: .76rem; font-weight: 600; text-decoration: none; padding: 4px 11px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink); }
 .pub .links a:hover { border-color: var(--ink); }
 .pub .links a:first-child { background: var(--btn); border-color: var(--btn); color: var(--on-btn); }
 .earlier { margin-top: 60px; scroll-margin-top: 84px; }
@@ -172,7 +173,7 @@ footer b { display: block; font-size: .95rem; color: var(--ink); }
   .head { margin-bottom: 28px; }
   .pubs, .rd { grid-template-columns: minmax(0, 1fr); }
   .rd { gap: 36px; }
-  .pubs { gap: 20px; }
+  .pubs { gap: 16px; }
   .earlier li { grid-template-columns: minmax(0, 1fr); }
   .focus li { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 24px 0; }
   .brand { font-size: .86rem; }
